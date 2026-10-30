@@ -13,7 +13,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static void next_noeud(data_t *all_data)
+void next_noeud(data_t *all_data)
 {
     list_display_t *list_display_stock_next = all_data->list_display->next;
     clear_noeud_list_display(all_data->list_display);

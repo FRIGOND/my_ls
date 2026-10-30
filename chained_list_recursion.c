@@ -41,7 +41,7 @@ static void add_start2_chained_list(data_t *all_data)
 
 void recursive_tag_option(data_t *all_data)
 {
-    if (all_data->flag_r == 1 && all_data->info_dir->d_type == DT_DIR && all_data->info_dir->d_name[0] != '.'){
+    if (all_data->flag_r == 1 && all_data->info_dir->d_type == DT_DIR && my_strcmp(all_data->info_dir->d_name, ".") != 0 && my_strcmp(all_data->info_dir->d_name, "..") != 0){
         if (all_data->in_recursivity == 0)
             add_normal_chained_list(all_data);
         else
@@ -57,6 +57,7 @@ void recursivity_for_subfolder(data_t *all_data)
         all_data->in_recursivity = 1;
         all_data->arg = all_data->list_dir->name;
         open(all_data);
+        display(all_data);
         next = all_data->list_dir->next;
         free(all_data->list_dir->name);
         free(all_data->list_dir);

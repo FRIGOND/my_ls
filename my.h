@@ -59,5 +59,9 @@ void clear_list_display(list_display_t **list_to_clear);
 void clear_noeud_list_display(list_display_t *maillon_to_clear);
 void sort_for_display_tflag(data_t *all_data);
 void delete_element_in_clist(list_display_t **list, list_display_t *element);
+int my_strcmp(char const *s1, char const *s2);
+void next_noeud(data_t *all_data);
+int my_put_nbr(int nb);
+void display_lflag(data_t *all_data);
 
 #endif
