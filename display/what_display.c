@@ -22,6 +22,6 @@ void display(data_t *all_data)
     if (all_data->flag_l == 0)
         display_classic(all_data);
     else {
-        return;
-    }//appel fonction display_lflag(all_data)
+        display_lflag(all_data);
+    }
 }

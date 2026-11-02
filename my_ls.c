@@ -98,6 +98,7 @@ void open(data_t *all_data)
 int main(int argc, char **argv)
 {
     data_t all_data = {0};
+
     all_data.i_aftertag = flag_add_structure(argc, argv, &all_data);
     int i_aftertag_copy = all_data.i_aftertag;
     char *fake_argv[2] = {".", NULL};

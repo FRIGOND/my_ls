@@ -14,7 +14,8 @@
 void add_element_in_clist(list_display_t **list_dest, list_display_t *list_to_copy)
 {
     list_display_t *searchlast = (*list_dest);
-    if ((*list_dest)== NULL){
+
+    if ((*list_dest) == NULL){
         (*list_dest) = list_to_copy;
     } else {
         while (searchlast->next != NULL){
@@ -36,9 +37,10 @@ void clear_noeud_list_display(list_display_t *maillon_to_clear)
 void clear_list_display(list_display_t **list_to_clear)
 {
     list_display_t *list_parcours = (*list_to_clear);
+
     while ((*list_to_clear) != NULL){
         list_parcours = (*list_to_clear);
-        while(list_parcours->next->next != NULL){
+        while (list_parcours->next->next != NULL){
             list_parcours = list_parcours->next;
         }
         clear_noeud_list_display(list_parcours->next);
@@ -62,11 +64,12 @@ void delete_element_in_clist(list_display_t **list, list_display_t *element)
     before_element->next = stock_element->next;
 }
 
-static list_display_t* copy_noeud(data_t *all_data)
+static list_display_t *copy_noeud(data_t *all_data)
 {
     list_display_t *new_full_list = malloc(sizeof(list_display_t));
+
     new_full_list->info_stat = all_data->list_display->info_stat; //check si vrm copier
-    if (all_data->list_display->path == all_data->list_display->name) { 
+    if (all_data->list_display->path == all_data->list_display->name) {
         new_full_list->path = new_full_list->name = all_data->list_display->name;
     } else {
         my_strcpy(&new_full_list->path, all_data->list_display->name);

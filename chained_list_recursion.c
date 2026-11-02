@@ -14,10 +14,10 @@
 static void add_normal_chained_list(data_t *all_data)
 {
     list_directory_t *repertorystock;
+
     repertorystock = malloc(sizeof(list_directory_t));
     repertorystock->name = createpath(all_data);
     repertorystock->next = NULL;
-
     if (all_data->list_dir == NULL){
         all_data->list_dir = repertorystock;
     } else {
@@ -52,8 +52,8 @@ void recursive_tag_option(data_t *all_data)
 void recursivity_for_subfolder(data_t *all_data)
 {
     list_directory_t *next;
-    while (all_data->list_dir != NULL)
-    {
+
+    while (all_data->list_dir != NULL){
         all_data->in_recursivity = 1;
         all_data->arg = all_data->list_dir->name;
         open(all_data);

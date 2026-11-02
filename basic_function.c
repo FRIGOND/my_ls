@@ -59,7 +59,7 @@ char *createpath(data_t *all_data)
     char *path = malloc(sizeof(char) * c);
     int i = 0;
     int i2 = 0;
-    
+
     while (all_data->arg[i] != '\0'){
         path[i] = all_data->arg[i];
         i++;
@@ -93,4 +93,3 @@ int my_strcmp(char const *s1, char const *s2)
         return (s1[i] - s2[i]);
     }
 }
-
