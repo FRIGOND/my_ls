@@ -7,8 +7,16 @@
 
 NAME	=	my_ls
 
-SRC	=	$(wildcard *.c)	\
-		$(wildcard display/*.c)
+SRC	=	basic_function.c	\
+		chained_list_print.c	\
+		chained_list_recursion.c	\
+		my_ls.c	\
+		my_put_nbr.c	\
+		opendir.c	\
+		display/display_classic.c	\
+		display/display_lflag.c	\
+		display/sort_displaylist_for_tflag.c	\
+		display/what_display.c
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -17,7 +25,7 @@ CFLAGS	=	-Wall -Wextra -g -I.
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-	epiclang -o $(NAME) $(OBJ)
+	$(CC) -o $(NAME) $(OBJ)
 
 clean:
 	rm -f $(OBJ)

@@ -25,7 +25,7 @@ void sort_for_display_tflag(data_t *all_data)
     list_display_t *parcours = all_data->list_display;
     list_display_t *parcours_for_max = all_data->list_display;
     list_display_t *parcoursmax = all_data->list_display;
-    
+
     while (parcours != NULL){
         while (parcours_for_max != NULL){
             set_max(parcours_for_max, &parcoursmax);

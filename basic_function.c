@@ -43,9 +43,9 @@ int my_strlen(char const *str)
 
 void my_strcpy(char **dest, char const *src)
 {
-    (*dest) = malloc(sizeof(char) * (my_strlen(src) + 1));
     int i = 0;
 
+    (*dest) = malloc(sizeof(char) * (my_strlen(src) + 1));
     while (src[i] != '\0') {
         (*dest)[i] = src[i];
         i++;
@@ -55,7 +55,8 @@ void my_strcpy(char **dest, char const *src)
 
 char *createpath(data_t *all_data)
 {
-    int c = my_strlen(all_data->info_dir->d_name) + my_strlen(all_data->arg) + 2;
+    int c = my_strlen(all_data->info_dir->d_name)
+        + my_strlen(all_data->arg) + 2;
     char *path = malloc(sizeof(char) * c);
     int i = 0;
     int i2 = 0;

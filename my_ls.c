@@ -58,7 +58,8 @@ static void create_new_in_display_clist(data_t *all_data)
     list_display_t *file_info_display_clist;
 
     file_info_display_clist = malloc(sizeof(list_display_t));
-    file_info_display_clist->path = file_info_display_clist->name = all_data->arg;
+    file_info_display_clist->path = all_data->arg;
+    file_info_display_clist->name = all_data->arg;
     file_info_display_clist->info_stat = all_data->info_stat;
     file_info_display_clist->next = NULL;
     add_element_in_clist(&all_data->list_display, file_info_display_clist);
@@ -103,12 +104,14 @@ int main(int argc, char **argv)
     int i_aftertag_copy = all_data.i_aftertag;
     char *fake_argv[2] = {".", NULL};
 
-    if (all_data.i_aftertag == argc){ // pas de fichier donner a ls faire croire ls .
+    // pas de fichier donner a ls faire croire ls .
+    if (all_data.i_aftertag == argc){
         argv = fake_argv;
         argc = 1;
         i_aftertag_copy = all_data.i_aftertag = 0;
     }
-    if ((all_data.i_aftertag < (argc - 1) || all_data.flag_r == 1) && all_data.flag_d == 0)
+    if ((all_data.i_aftertag < (argc - 1) || all_data.flag_r == 1)
+        && all_data.flag_d == 0)
         all_data.is_print_directory_different = 1;
     while (i_aftertag_copy < argc){ // Premier tour pour les fichier
         all_data.arg = argv[i_aftertag_copy];
