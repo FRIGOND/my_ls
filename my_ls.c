@@ -96,6 +96,24 @@ void open(data_t *all_data)
     }
 }
 
+static void parcours_argv(int argc, char **argv, data_t *all_data, int i_aftertag_copy)
+{
+    while (i_aftertag_copy < argc){ // Premier tour pour les fichier
+        all_data->arg = argv[i_aftertag_copy];
+        open(all_data);
+        i_aftertag_copy++;
+    }
+    display(all_data);
+    all_data->tour = 1;
+    while (all_data->i_aftertag < argc){ // deuxieme tour pour les dossier
+        all_data->arg = argv[all_data->i_aftertag];
+        open(all_data);
+        display(all_data);
+        recursivity_for_subfolder(all_data);
+        all_data->i_aftertag++;
+    }
+}
+
 int main(int argc, char **argv)
 {
     data_t all_data = {0};
@@ -104,7 +122,6 @@ int main(int argc, char **argv)
     int i_aftertag_copy = all_data.i_aftertag;
     char *fake_argv[2] = {".", NULL};
 
-    // pas de fichier donner a ls faire croire ls .
     if (all_data.i_aftertag == argc){
         argv = fake_argv;
         argc = 1;
@@ -113,19 +130,6 @@ int main(int argc, char **argv)
     if ((all_data.i_aftertag < (argc - 1) || all_data.flag_r == 1)
         && all_data.flag_d == 0)
         all_data.is_print_directory_different = 1;
-    while (i_aftertag_copy < argc){ // Premier tour pour les fichier
-        all_data.arg = argv[i_aftertag_copy];
-        open(&all_data);
-        i_aftertag_copy++;
-    }
-    display(&all_data);
-    all_data.tour = 1;
-    while (all_data.i_aftertag < argc){ // deuxieme tour pour les dossier
-        all_data.arg = argv[all_data.i_aftertag];
-        open(&all_data);
-        display(&all_data);
-        recursivity_for_subfolder(&all_data);
-        all_data.i_aftertag++;
-    }
+    parcours_argv(argc, argv, &all_data, i_aftertag_copy);
     return all_data.error;
 }
