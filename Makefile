@@ -17,7 +17,7 @@ CFLAGS	=	-Wall -Wextra -g -I.
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-	gcc -o $(NAME) $(OBJ)
+	epiclang -o $(NAME) $(OBJ)
 
 clean:
 	rm -f $(OBJ)

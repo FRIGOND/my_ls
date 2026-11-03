@@ -117,7 +117,7 @@ int main(int argc, char **argv)
     }
     display(&all_data);
     all_data.tour = 1;
-    while (all_data.i_aftertag < argc){ // deuxieme tour pour les fichier
+    while (all_data.i_aftertag < argc){ // deuxieme tour pour les dossier
         all_data.arg = argv[all_data.i_aftertag];
         open(&all_data);
         display(&all_data);

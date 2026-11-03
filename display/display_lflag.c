@@ -9,7 +9,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#include "my.h"
+#include "../my.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <pwd.h>
@@ -20,31 +20,30 @@ static void print_type(data_t *all_data)
 {
     if (S_ISDIR(all_data->list_display->info_stat.st_mode))
         my_putchar('d');
-    else if (S_ISREG(all_data->list_display->info_stat.st_mode))
+    if (S_ISREG(all_data->list_display->info_stat.st_mode))
         my_putchar('-');
-    else if (S_ISLNK(all_data->list_display->info_stat.st_mode))
+    if (S_ISLNK(all_data->list_display->info_stat.st_mode))
         my_putchar('l');
-    else if (S_ISCHR(all_data->list_display->info_stat.st_mode))
+    if (S_ISCHR(all_data->list_display->info_stat.st_mode))
         my_putchar('c');
-    else if (S_ISBLK(all_data->list_display->info_stat.st_mode))
+    if (S_ISBLK(all_data->list_display->info_stat.st_mode))
         my_putchar('b');
-    else if (S_ISFIFO(all_data->list_display->info_stat.st_mode))
+    if (S_ISFIFO(all_data->list_display->info_stat.st_mode))
         my_putchar('p');
-    else if (S_ISSOCK(all_data->list_display->info_stat.st_mode))
+    if (S_ISSOCK(all_data->list_display->info_stat.st_mode))
         my_putchar('s');
-    else
-        my_putchar('?');
 }
 
 static void print_perm(data_t *all_data)
 {
-    print_type(all_data);
     int perm_list_check[9] = {
         S_IRUSR, S_IWUSR, S_IXUSR,
         S_IRGRP, S_IWGRP, S_IXGRP,
         S_IROTH, S_IWOTH, S_IXOTH
     };
     char *letter = "rwxrwxrwx";
+
+    print_type(all_data);
     for (int i = 0; i < 9; i++){
         if (all_data->list_display->info_stat.st_mode & perm_list_check[i])
             my_putchar(letter[i]);

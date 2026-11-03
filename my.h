@@ -49,7 +49,8 @@ int my_strlen(char const *str);
 void recursive_tag_option(data_t *all_data);
 void recursivity_for_subfolder(data_t *all_data);
 char *createpath(data_t *all_data);
-void add_element_in_clist(list_display_t **list_dest, list_display_t *list_to_copy);
+void add_element_in_clist(list_display_t **list_dest,
+    list_display_t *list_to_copy);
 void open(data_t *all_data);
 void my_strcpy(char **dest, char const *src);
 void display(data_t *all_data);

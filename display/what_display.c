@@ -9,7 +9,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#include "my.h"
+#include "../my.h"
 #include <stdio.h>
 #include <stdlib.h>
 
