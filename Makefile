@@ -20,8 +20,6 @@ SRC	=	basic_function.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
-CFLAGS	=	-Wall -Wextra -g -I.
-
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
