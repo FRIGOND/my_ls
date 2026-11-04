@@ -70,7 +70,7 @@ static list_display_t *copy_noeud(data_t *all_data)
     list_display_t *new_full_list = malloc(sizeof(list_display_t));
 
     new_full_list->info_stat =
-        all_data->list_display->info_stat; //check si vrm copier
+        all_data->list_display->info_stat;
     if (all_data->list_display->path == all_data->list_display->name) {
         new_full_list->path = all_data->list_display->name;
         new_full_list->name = all_data->list_display->name;

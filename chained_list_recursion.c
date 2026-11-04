@@ -14,6 +14,7 @@
 static void add_normal_chained_list(data_t *all_data)
 {
     list_directory_t *repertorystock;
+    list_directory_t *searchlast;
 
     repertorystock = malloc(sizeof(list_directory_t));
     repertorystock->name = createpath(all_data);
@@ -21,7 +22,7 @@ static void add_normal_chained_list(data_t *all_data)
     if (all_data->list_dir == NULL){
         all_data->list_dir = repertorystock;
     } else {
-        list_directory_t *searchlast = all_data->list_dir;
+        searchlast = all_data->list_dir;
         while (searchlast->next != NULL){
             searchlast = searchlast->next;
         }

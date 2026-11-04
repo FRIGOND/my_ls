@@ -34,7 +34,9 @@ void sort_for_display_tflag(data_t *all_data)
         delete_element_in_clist(&all_data->list_display, parcoursmax);
         parcoursmax->next = NULL;
         add_element_in_clist(&list_final, parcoursmax);
-        parcoursmax = parcours_for_max = parcours = all_data->list_display;
+        parcours = all_data->list_display;
+        parcours_for_max = parcours;
+        parcoursmax = parcours;
     }
     all_data->list_display = list_final;
 }

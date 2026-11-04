@@ -96,16 +96,17 @@ void open(data_t *all_data)
     }
 }
 
-static void parcours_argv(int argc, char **argv, data_t *all_data, int i_aftertag_copy)
+static void parcours_argv(int argc, char **argv, data_t *all_data,
+    int i_aftertag_copy)
 {
-    while (i_aftertag_copy < argc){ // Premier tour pour les fichier
+    while (i_aftertag_copy < argc){
         all_data->arg = argv[i_aftertag_copy];
         open(all_data);
         i_aftertag_copy++;
     }
     display(all_data);
     all_data->tour = 1;
-    while (all_data->i_aftertag < argc){ // deuxieme tour pour les dossier
+    while (all_data->i_aftertag < argc){
         all_data->arg = argv[all_data->i_aftertag];
         open(all_data);
         display(all_data);
@@ -117,15 +118,15 @@ static void parcours_argv(int argc, char **argv, data_t *all_data, int i_afterta
 int main(int argc, char **argv)
 {
     data_t all_data = {0};
+    char *fake_argv[2] = {".", NULL};
+    int i_aftertag_copy = all_data.i_aftertag;
 
     all_data.i_aftertag = flag_add_structure(argc, argv, &all_data);
-    int i_aftertag_copy = all_data.i_aftertag;
-    char *fake_argv[2] = {".", NULL};
-
     if (all_data.i_aftertag == argc){
         argv = fake_argv;
         argc = 1;
-        i_aftertag_copy = all_data.i_aftertag = 0;
+        all_data.i_aftertag = 0;
+        i_aftertag_copy = 0;
     }
     if ((all_data.i_aftertag < (argc - 1) || all_data.flag_r == 1)
         && all_data.flag_d == 0)
