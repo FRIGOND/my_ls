@@ -119,9 +119,10 @@ int main(int argc, char **argv)
 {
     data_t all_data = {0};
     char *fake_argv[2] = {".", NULL};
-    int i_aftertag_copy = all_data.i_aftertag;
+    int i_aftertag_copy;
 
     all_data.i_aftertag = flag_add_structure(argc, argv, &all_data);
+    i_aftertag_copy = all_data.i_aftertag;
     if (all_data.i_aftertag == argc){
         argv = fake_argv;
         argc = 1;
