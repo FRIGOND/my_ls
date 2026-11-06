@@ -5,7 +5,7 @@
 ** basic function for printf
 */
 
-#include "my.h"
+#include "../my.h"
 
 void my_putchar(char c)
 {

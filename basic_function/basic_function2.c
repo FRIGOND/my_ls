@@ -5,7 +5,7 @@
 ** print any number with putchar
 */
 
-#include "my.h"
+#include "../my.h"
 
 static void dire_tt(int n)
 {
