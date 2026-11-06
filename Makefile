@@ -16,7 +16,8 @@ SRC	=	my_ls.c	\
 		display/display_classic.c	\
 		display/display_lflag.c	\
 		display/sort_displaylist_for_tflag.c	\
-		display/what_display.c
+		display/what_display.c	\
+		display/sort_alphabetical.c
 
 OBJ	=	$(SRC:.c=.o)
 

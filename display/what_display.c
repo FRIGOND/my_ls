@@ -9,6 +9,7 @@
 
 void display(data_t *all_data)
 {
+    sort_for_display_alphabetical(all_data);
     if (all_data->list_display != NULL)
         all_data->how_much_directory_print++;
     if (all_data->flag_t == 1)

@@ -1,0 +1,36 @@
+/*
+** EPITECH PROJECT, 2026
+** sort
+** File description:
+** sort the chained list to display
+*/
+
+#include "../my.h"
+
+static void set_max(list_display_t *check, list_display_t **max)
+{
+    if (my_strcmp(check->name, (*max)->name) < 0)
+        (*max) = check;
+}
+
+void sort_for_display_alphabetical(data_t *all_data)
+{
+    list_display_t *list_final = NULL;
+    list_display_t *parcours = all_data->list_display;
+    list_display_t *parcours_for_max = all_data->list_display;
+    list_display_t *parcoursmax = all_data->list_display;
+
+    while (parcours != NULL){
+        while (parcours_for_max != NULL){
+            set_max(parcours_for_max, &parcoursmax);
+            parcours_for_max = parcours_for_max->next;
+        }
+        delete_element_in_clist(&all_data->list_display, parcoursmax);
+        parcoursmax->next = NULL;
+        add_element_in_clist(&list_final, parcoursmax);
+        parcours = all_data->list_display;
+        parcours_for_max = parcours;
+        parcoursmax = parcours;
+    }
+    all_data->list_display = list_final;
+}

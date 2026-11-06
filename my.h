@@ -74,5 +74,6 @@ void next_noeud(data_t *all_data);
 int my_put_nbr(int nb);
 void display_lflag(data_t *all_data);
 int my_strstrlen(char **str);
+void sort_for_display_alphabetical(data_t *all_data);
 
 #endif
