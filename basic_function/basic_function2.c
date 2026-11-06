@@ -66,3 +66,14 @@ int my_strcmp(char const *s1, char const *s2)
         return (s1[i] - s2[i]);
     }
 }
+
+int my_strstrlen(char **str)
+{
+    int i;
+
+    i = 0;
+    while (str[i] != NULL) {
+        i++;
+    }
+    return i;
+}

@@ -5,11 +5,19 @@
 ** declare all public function and structure
 */
 
-#include <sys/types.h>
-#include <sys/stat.h>
-
 #ifndef MY_H_
     #define MY_H_
+
+    #include <dirent.h>
+    #include <grp.h>
+    #include <pwd.h>
+    #include <stddef.h>
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <sys/types.h>
+    #include <sys/stat.h>
+    #include <time.h>
+    #include <unistd.h>
 
 typedef struct chained_list_r {
     char *name;
@@ -29,12 +37,13 @@ typedef struct data_print {
     int flag_r;
     int flag_d;
     int flag_t;
+    int nb_flag;
     int tour;
     int is_print_directory_different;
+    int zero_arg;
     int how_much_directory_print;
     struct stat info_stat;
     int error;
-    int i_aftertag;
     char *arg;
     list_directory_t *list_dir;
     struct dirent *info_dir;
@@ -64,5 +73,6 @@ int my_strcmp(char const *s1, char const *s2);
 void next_noeud(data_t *all_data);
 int my_put_nbr(int nb);
 void display_lflag(data_t *all_data);
+int my_strstrlen(char **str);
 
 #endif

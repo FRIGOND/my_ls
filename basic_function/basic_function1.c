@@ -5,11 +5,6 @@
 ** basic function for printf
 */
 
-#include <unistd.h>
-#include <stddef.h>
-#include <stdlib.h>
-#include <dirent.h>
-#include <stdio.h>
 #include "my.h"
 
 void my_putchar(char c)

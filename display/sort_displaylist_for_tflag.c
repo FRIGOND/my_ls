@@ -5,13 +5,7 @@
 ** sort the chained list to display
 */
 
-#include <stddef.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <unistd.h>
 #include "../my.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 static void set_max(list_display_t *check, list_display_t **max)
 {

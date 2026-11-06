@@ -5,13 +5,7 @@
 ** start a classic display of ls without tag
 */
 
-#include <stddef.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <unistd.h>
 #include "../my.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 void next_noeud(data_t *all_data)
 {

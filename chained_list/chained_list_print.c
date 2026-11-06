@@ -5,10 +5,6 @@
 ** function for chained list to display data
 */
 
-#include <dirent.h>
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include "my.h"
 
 void add_element_in_clist(list_display_t **list_dest,

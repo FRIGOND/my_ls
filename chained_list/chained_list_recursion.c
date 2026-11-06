@@ -5,10 +5,6 @@
 ** function for the chained list for tag R
 */
 
-#include <dirent.h>
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include "my.h"
 
 static void add_normal_chained_list(data_t *all_data)

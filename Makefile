@@ -8,7 +8,7 @@
 NAME	=	my_ls
 
 SRC	=	my_ls.c	\
-		opendir.c	\
+		open.c	\
 		basic_function/basic_function1.c	\
 		basic_function/basic_function2.c	\
 		chained_list/chained_list_print.c	\
