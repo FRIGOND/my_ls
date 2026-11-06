@@ -25,6 +25,27 @@ static void print_type(data_t *all_data)
         my_putchar('s');
 }
 
+static void special_perm(mode_t mode, int perm, int i)
+{
+    char letter = 's';
+    int perm_special_check[3] = {S_ISUID, S_ISGID, S_ISVTX};
+
+    if (i == 2)
+        letter = 't';
+    if (mode & perm){
+        if (mode & perm_special_check[i])
+            my_putchar(letter);
+        else
+            my_putchar('x');
+    } else {
+        if (mode & perm_special_check[i]) {
+            letter = letter - 32;
+            my_putchar(letter);
+        } else
+            my_putchar('-');
+    }
+}
+
 static void print_perm(data_t *all_data)
 {
     int perm_list_check[9] = {
@@ -36,6 +57,11 @@ static void print_perm(data_t *all_data)
 
     print_type(all_data);
     for (int i = 0; i < 9; i++){
+        if (i == 2 || i == 5 || i == 8){
+            special_perm(all_data->list_display->info_stat.st_mode,
+                perm_list_check[i], i / 3);
+            continue;
+        }
         if (all_data->list_display->info_stat.st_mode & perm_list_check[i])
             my_putchar(letter[i]);
         else
