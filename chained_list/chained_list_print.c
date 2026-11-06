@@ -5,7 +5,7 @@
 ** function for chained list to display data
 */
 
-#include "my.h"
+#include "../my.h"
 
 void add_element_in_clist(list_display_t **list_dest,
     list_display_t *list_to_copy)
