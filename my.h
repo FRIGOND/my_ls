@@ -18,6 +18,7 @@
     #include <sys/stat.h>
     #include <time.h>
     #include <unistd.h>
+    #include <sys/sysmacros.h>
 
 typedef struct chained_list_r {
     char *name;

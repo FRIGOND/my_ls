@@ -7,22 +7,23 @@
 
 #include "../my.h"
 
-static void print_type(data_t *all_data)
+static char what_type(data_t *all_data)
 {
     if (S_ISDIR(all_data->list_display->info_stat.st_mode))
-        my_putchar('d');
+        return 'd';
     if (S_ISREG(all_data->list_display->info_stat.st_mode))
-        my_putchar('-');
+        return '-';
     if (S_ISLNK(all_data->list_display->info_stat.st_mode))
-        my_putchar('l');
+        return 'l';
     if (S_ISCHR(all_data->list_display->info_stat.st_mode))
-        my_putchar('c');
+        return 'c';
     if (S_ISBLK(all_data->list_display->info_stat.st_mode))
-        my_putchar('b');
+        return 'b';
     if (S_ISFIFO(all_data->list_display->info_stat.st_mode))
-        my_putchar('p');
+        return 'p';
     if (S_ISSOCK(all_data->list_display->info_stat.st_mode))
-        my_putchar('s');
+        return 's';
+    return ('?');
 }
 
 static void special_perm(mode_t mode, int perm, int i)
@@ -55,7 +56,7 @@ static void print_perm(data_t *all_data)
     };
     char *letter = "rwxrwxrwx";
 
-    print_type(all_data);
+    my_putchar(what_type(all_data));
     for (int i = 0; i < 9; i++){
         if (i == 2 || i == 5 || i == 8){
             special_perm(all_data->list_display->info_stat.st_mode,
@@ -88,6 +89,25 @@ static void print_time(data_t *all_data)
     }
 }
 
+static void major_minor_display(data_t *all_data)
+{
+    my_put_nbr(gnu_dev_major(all_data->list_display->info_stat.st_rdev));
+    my_putstr(", ");
+    my_put_nbr(gnu_dev_minor(all_data->list_display->info_stat.st_rdev));
+}
+
+static void display_cible_lien(data_t *all_data)
+{
+    char buffer[5000];
+    int len = readlink(all_data->list_display->path, buffer, 4998);
+
+    if (len != -1){
+        buffer[len] = '\0';
+        my_putstr(" -> ");
+        my_putstr(buffer);
+    }
+}
+
 static void print_line(data_t *all_data)
 {
     print_perm(all_data);
@@ -98,11 +118,16 @@ static void print_line(data_t *all_data)
     my_putchar(' ');
     my_putstr(getgrgid(all_data->list_display->info_stat.st_gid)->gr_name);
     my_putchar(' ');
-    my_put_nbr(all_data->list_display->info_stat.st_size);
+    if (what_type(all_data) != 'c' && what_type(all_data) != 'b')
+        my_put_nbr(all_data->list_display->info_stat.st_size);
+    else
+        major_minor_display(all_data);
     my_putchar(' ');
     print_time(all_data);
     my_putchar(' ');
     my_putstr(all_data->list_display->name);
+    if (what_type(all_data) == 'l')
+        display_cible_lien(all_data);
 }
 
 void print_total_octet(data_t *all_data)
