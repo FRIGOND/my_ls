@@ -75,7 +75,6 @@ char **noflag_argv(char **argv, data_t *all_data)
     if (i2 == 0){
         free(new_argv);
         new_argv = no_arg_create_argv();
-        all_data->zero_arg = 1;
     }
     return new_argv;
 }

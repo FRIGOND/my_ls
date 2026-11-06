@@ -40,7 +40,6 @@ typedef struct data_print {
     int nb_flag;
     int tour;
     int is_print_directory_different;
-    int zero_arg;
     int how_much_directory_print;
     struct stat info_stat;
     int error;
